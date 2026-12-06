@@ -340,6 +340,14 @@ class Products
 }
 
 
+$adminOnlyActions = ['add_product', 'edit_product', 'DELETE_CATEGORY', 'edit_category', 'DELETE_BRAND', 'edit_brand'];
+foreach ($adminOnlyActions as $action) {
+	if (isset($_POST[$action]) && !isset($_SESSION['admin_id'])) {
+		echo json_encode(['status'=> 303, 'message'=> 'Session Error']);
+		exit();
+	}
+}
+
 if (isset($_POST['GET_PRODUCT'])) {
 	if (isset($_SESSION['admin_id'])) {
 		$p = new Products();
